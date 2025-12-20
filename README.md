@@ -4,8 +4,10 @@ This is a starter template for Django REST Framework (DRF) projects, featuring a
 
 ## Features
 - Modular settings: `base.py`, `local.py`, `production.py`
+- Docker & Docker compose support 
 - Environment variable support via `.env` and `python-dotenv`
 - DEBUG flag is managed via `.env` for safe environment switching
+- Modern Python tooling: uses uv for fast package management
 - Ready for both development and production
 - Easily extensible for new DRF projects
 
@@ -19,6 +21,9 @@ project/
     __init__.py
     ...
 manage.py
+Dockerfile
+docker-compose.yml
+.dockerignore
 ```
 
 ## Package Management with uv
@@ -44,7 +49,30 @@ This project uses [uv](https://github.com/astral-sh/uv) for fast and modern Pyth
 
 For full usage, see the [uv documentation](https://github.com/astral-sh/uv).
 
-## Getting Started
+## 🐳 Getting Started with Docker
+1. **Clone this repository:**
+    ```bash
+    git clone <your-repo-url> myproject
+    cd myproject
+    ```
+2. **Create environment variables:**
+    copy the example file and adjust it:
+    ```bash
+    cp .env.example .env
+    ```
+
+
+3. **Build and run containers:**
+    ```bash
+    docker compose up --build
+    ```
+
+4. **Access the app:**
+    ```bash
+    http://localhost:8000
+    ```
+
+## Local Setup (Without Docker)
 1. **Clone this repository:**
     ```bash
     git clone <your-repo-url> myproject
